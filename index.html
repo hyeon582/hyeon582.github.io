@@ -52,21 +52,28 @@
     article svg { color:var(--teal); background:#e1f5f1; border-radius:12px; padding:11px; width:50px; height:50px }
     h3 { margin:22px 0 12px }
     .stack { color:var(--teal); margin-top:20px; font:700 .9rem/1.6 monospace }
+    #field { padding:64px 0; border-top:1px solid var(--line) }
+    .experience { display:grid; grid-template-columns:2fr 3fr; gap:32px }
+    .experience h2 { margin-bottom:12px }
+    .experience dl { margin:0 }
+    .experience dt { font:700 1.125rem/1.6 Paperlogy,sans-serif; color:var(--teal) }
+    .experience dd { margin:6px 0 0; color:var(--muted) }
+    .experience dd + dt { margin-top:24px; padding-top:24px; border-top:1px solid var(--line) }
     #next { padding:72px 0; max-width:1120px }
     #next p { max-width:42rem }
     footer { border-top:1px solid var(--line); font-size:1rem }
     footer .wrap { padding:18px 0 }
     @media(max-width:850px) {
-      .hero,.cards { grid-template-columns:1fr; gap:20px }
+      .hero,.cards,.experience { grid-template-columns:1fr; gap:20px }
       .diagram { max-width:390px }
       h1 { font-size:clamp(1.7rem,7.6vw,3.4rem) }
       .hero { padding:48px 0 24px }
       nav { gap:16px }
       header .wrap { gap:6px }
-      #work,#next { padding:44px 0 }
+      #field,#work,#next { padding:44px 0 }
     }
     @media(max-width:520px) {
-      nav { width:100% }
+      nav { width:100%; gap:6px; font-size:.9375rem }
       header .wrap { padding:8px 0 }
       .actions a { padding:10px 14px }
       .intro { font-size:1.0625rem }
@@ -85,7 +92,7 @@
         </svg>hyeon582
       </a>
       <nav aria-label="주요 메뉴">
-        <a href="#main">소개</a><a href="#work">실습 기록</a><a href="#next">다음 목표</a>
+        <a href="#main">소개</a><a href="#field">현장 경험</a><a href="#work">실습 기록</a><a href="#next">다음 목표</a>
       </nav>
     </div>
   </header>
@@ -127,6 +134,19 @@
         <path fill="#ff853f" d="M229 153v-42h-24l37-39 37 39h-24v42Z"/>
         <path d="M100 62v24M88 74h24m278-34v24m-12-12h24" stroke="#008477" stroke-width="5"/>
       </svg>
+    </section>
+    <section id="field" class="wrap experience" aria-labelledby="field-title">
+      <div>
+        <div class="label" lang="en">FIELD EXPERIENCE</div>
+        <h2 id="field-title">제주 ITS 무인단속 장비 운영</h2>
+        <p>2024.09 – 2026.08 · 상주 운영</p>
+      </div>
+      <dl>
+        <dt>장비 운영과 유지보수</dt>
+        <dd>제주 지역 526개소의 무인단속 장비를 관리하는 운영팀에서 근무했습니다. 산업용 PC 기반 제어기와 IP 카메라, 레이더, LTE 모뎀, 전원 공급 장치를 점검했습니다.</dd>
+        <dt>통신 장애 원인 추적</dt>
+        <dd>카메라 영상은 RTSP로, 레이더 데이터는 RS-485 통신으로 수신 상태를 확인했습니다. 제어기에 원격으로 접속할 수 없을 때는 원격 데스크톱(RDP) 포트가 연결을 받을 수 있는 상태인지 확인하고, 패킷 크기를 바꿔 가며 네트워크 응답을 비교했습니다.</dd>
+      </dl>
     </section>
     <section id="work" aria-labelledby="work-title">
       <div class="wrap">
