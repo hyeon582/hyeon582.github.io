@@ -37,6 +37,7 @@ export default function Labs() {
       <div class="cards" aria-live="polite">
         <For each={visible()}>{lab =>
           <article class="z-card z-card-body">
+            <img src={`/lab-${labs.indexOf(lab)}.svg`} alt="" />
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
               <path d={lab.icon} />
@@ -50,3 +51,4 @@ export default function Labs() {
     </>
   );
 }
+
