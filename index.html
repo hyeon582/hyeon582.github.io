@@ -1,12 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>내 GitHub Pages</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hyeon582 | AWS 클라우드 · DevOps 포트폴리오</title>
+  <meta name="description" content="AWS 클라우드와 DevOps·인프라 엔지니어를 준비하는 주니어 개발자 hyeon582의 서버 개발, 배포, 모니터링 실습 기록입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/0builddotdev/0build@0.8.15/dist/css/kit.min.css">
+  <style>
+    @font-face {
+      font-family: Pretendard;
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2) format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Paperlogy;
+      src: url(https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2) format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root { --ink:#191c1c; --muted:#505757; --teal:#006d63; --orange:#ff853f; --line:#dedede }
+    * { box-sizing:border-box }
+    body { margin:0; background:white; color:var(--ink); font:1.0625rem/1.7 Pretendard,sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+    .wrap { width:min(1120px,90%); margin:auto }
+    h1,h2,h3,.brand { font:700 1.3rem/1.36 Paperlogy,sans-serif; letter-spacing:-.04em; margin:0 }
+    p { margin:0; color:var(--muted) }
+    a { display:inline-flex; align-items:center; justify-content:center; min-height:46px; color:inherit; text-decoration:none; gap:9px }
+    a:hover { text-decoration:underline; text-underline-offset:5px }
+    a:focus-visible { outline:3px solid var(--teal); outline-offset:5px }
+    .skip { position:absolute; left:5%; top:-10rem; background:white; padding:12px }
+    .skip:focus { top:1rem }
+    header { border-bottom:1px solid var(--line) }
+    header .wrap,nav,footer .wrap,.actions { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap }
+    header .wrap { padding:15px 0 }
+    nav { font-size:1rem; gap:32px }
+    .brand { font-size:1.4rem }
+    .hero { display:grid; grid-template-columns:1.16fr 1fr; align-items:center; padding:clamp(52px,6vw,90px) 0; gap:2% }
+    .label { color:var(--teal); font:700 .875rem/1.6 monospace; letter-spacing:.08em; display:flex; align-items:center; gap:12px }
+    .label::before { content:""; width:24px; height:3px; background:var(--orange) }
+    h1 { font-size:clamp(2rem,4.15vw,3.6rem); margin:20px 0; line-height:1.29 }
+    h1 span { color:var(--teal) }
+    .intro { max-width:32rem; font-size:1.15rem }
+    .actions { justify-content:flex-start; gap:12px; margin-top:32px }
+    .actions a { padding:10px 21px; border:1px solid #aaa; border-radius:10px; font:700 1rem/1.6 Paperlogy,sans-serif }
+    .actions .primary { background:var(--teal); color:white; border-color:var(--teal) }
+    .diagram { width:100%; height:auto; max-width:510px; justify-self:center }
+    #work { padding:64px 0 76px; background:#f7f8f8; border-block:1px solid var(--line) }
+    h2 { font-size:clamp(1.7rem,3vw,2.3rem); margin:10px 0 30px }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px }
+    article.z-card { background:white; color:var(--ink); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:none }
+    article svg { color:var(--teal); background:#e1f5f1; border-radius:12px; padding:11px; width:50px; height:50px }
+    h3 { margin:22px 0 12px }
+    .stack { color:var(--teal); margin-top:20px; font:700 .9rem/1.6 monospace }
+    #next { padding:72px 0; max-width:1120px }
+    #next p { max-width:42rem }
+    footer { border-top:1px solid var(--line); font-size:1rem }
+    footer .wrap { padding:18px 0 }
+    @media(max-width:850px) {
+      .hero,.cards { grid-template-columns:1fr; gap:20px }
+      .diagram { max-width:390px }
+      h1 { font-size:clamp(1.7rem,7.6vw,3.4rem) }
+      .hero { padding:48px 0 24px }
+      nav { gap:16px }
+      header .wrap { gap:6px }
+      #work,#next { padding:44px 0 }
+    }
+    @media(max-width:520px) {
+      nav { width:100% }
+      header .wrap { padding:8px 0 }
+      .actions a { padding:10px 14px }
+      .intro { font-size:1.0625rem }
+    }
+  </style>
 </head>
-<body>
-    <h1>Hello</h1>
-    <h2>GitHub Pages!</h2>
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="9" fill="#006d63"/>
+          <path d="m8 10 7 7-7 7" stroke="white" stroke-width="3" fill="none"/>
+          <path d="M17 24h10" stroke="#ff853f" stroke-width="3"/>
+        </svg>hyeon582
+      </a>
+      <nav aria-label="주요 메뉴">
+        <a href="#main">소개</a><a href="#work">실습 기록</a><a href="#next">다음 목표</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <div class="label" lang="en">CLOUD &amp; DEVOPS</div>
+        <h1 id="title">서버를 만들고,<br><span>안정적인 운영</span>을<br>배우고 있습니다.</h1>
+        <p class="intro">안녕하세요, 주니어 개발자 hyeon582입니다. AWS 클라우드와 DevOps·인프라 엔지니어를 목표로 서버 개발부터 배포, 장애 대응까지 공부하고 있습니다.</p>
+        <div class="actions">
+          <a class="primary" href="#work">실습 기록 보기 <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/hyeon582">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <svg class="diagram" viewBox="0 0 500 440" aria-hidden="true" fill="none" stroke="#153c38" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="9" cy="9" r="1.3" fill="#bddbd6" stroke="none"/>
+          </pattern>
+          <g id="rack">
+            <path fill="#fff" d="M135 232 254 172 378 232V270L258 332 135 270Z"/>
+            <path fill="#a0e4da" d="M135 232 258 293 378 232 254 172Z"/>
+            <path fill="#008477" d="M258 293 378 232V270L258 332Z"/>
+            <path d="m151 259 58 29" stroke-width="6"/>
+            <circle cx="236" cy="301" r="5" fill="#ff853f" stroke-width="2"/>
+            <path d="M318 277v12m10-17v12m10-17v12m10-17v12m10-17v12"/>
+          </g>
+        </defs>
+        <rect width="500" height="440" fill="url(#dots)" stroke="none"/>
+        <path d="M58 314 252 219 456 319 261 421Z" fill="#e0f7f3" stroke="none"/>
+        <path d="m164 309-70 35v37m266-80 60 30v42M135 250l-65-32v-56m305 81 63-31v-64" stroke="#008477" stroke-dasharray="6 7"/>
+        <g fill="#ff853f">
+          <circle cx="94" cy="381" r="7"/><circle cx="420" cy="373" r="7"/>
+          <circle cx="70" cy="162" r="7"/><circle cx="438" cy="148" r="7"/>
+        </g>
+        <use href="#rack" y="60"/><use href="#rack" y="10"/><use href="#rack" y="-40"/>
+        <path fill="#5dcebe" d="M182 192C110 192 115 101 175 99 190 6 320 4 334 97 403 98 401 192 342 192Z"/>
+        <path fill="white" d="M169 180C97 180 102 89 162 87 177-6 307-8 321 85 390 86 388 180 329 180Z"/>
+        <path fill="#ff853f" d="M229 153v-42h-24l37-39 37 39h-24v42Z"/>
+        <path d="M100 62v24M88 74h24m278-34v24m-12-12h24" stroke="#008477" stroke-width="5"/>
+      </svg>
+    </section>
+    <section id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="label" lang="en">HANDS-ON LABS</div>
+        <h2 id="work-title">직접 해본 실습</h2>
+        <div class="cards">
+          <article class="z-card z-card-body">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3zM3 9h18M7 12l3 3-3 2m6 0h4"/></svg>
+            <h3 class="z-card-title">서버 개발</h3>
+            <p>학생 정보를 조회하는 API를 만들었습니다. URL로 받은 값이 컨트롤러와 서비스를 거쳐 응답으로 돌아오는 과정을 확인했습니다.</p>
+            <p class="stack">Java · Spring Boot</p>
+          </article>
+          <article class="z-card z-card-body">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>
+            <h3 class="z-card-title">컨테이너 배포</h3>
+            <p>Nginx를 컨테이너로 실행하고 호스트의 8080번 포트를 컨테이너의 80번 포트에 연결해 브라우저에서 접속했습니다.</p>
+            <p class="stack">Docker · Nginx</p>
+          </article>
+          <article class="z-card z-card-body">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+            <h3 class="z-card-title">장애 알림</h3>
+            <p>Lambda 오류 지표에 CloudWatch 경보를 설정했습니다. 경보가 울리면 SNS를 통해 이메일을 받도록 연결했습니다.</p>
+            <p class="stack">AWS · CloudWatch · SNS</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="next" class="wrap" aria-labelledby="goal">
+      <div class="label" lang="en">NEXT STEP</div>
+      <h2 id="goal">내가 만든 서버를 직접 운영하기</h2>
+      <p>먼저 Spring Boot 게시판에 MySQL을 연결하고 Docker로 패키징해 가상 머신에 배포할 계획입니다. 이후 AWS로 옮겨 요청이 어디에서 지연되는지 로그와 지표로 찾아보고 싶습니다.</p>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="https://github.com/hyeon582">GitHub @hyeon582 ↗</a><a href="#top">맨 위로 ↑</a></div></footer>
 </body>
 </html>
